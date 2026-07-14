@@ -1,0 +1,11 @@
+torch==2.0.1
+torchvision==0.15.2
+numpy==1.26.4
+Pillow==12.2.0
+PyYAML==6.0.3
+opencv-python==4.8.1.78
+einops==0.8.2
+tqdm==4.67.3
+causal-conv1d==1.4.0
+mamba-ssm==2.2.2
+triton==2.0.0

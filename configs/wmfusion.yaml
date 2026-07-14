@@ -1,0 +1,123 @@
+seed: 3407
+model:
+  in_channels: 1
+  out_channels: 1
+  base_dim: 64
+  backend: mamba_ssm
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  warm_start: null
+  pad_multiple: 16
+  hfe_mode: hard
+  head:
+    type: weighted
+    reconstruct_norm: batch
+  range_adapter:
+    enabled: true
+    hidden_channels: 32
+    beta_init: 0.02
+    beta_max: 0.1
+  detail_adapter:
+    enabled: true
+    hidden_channels: 32
+    gamma_init: 0.002
+    gamma_max: 0.02
+data:
+  crop_size: 256
+  val_crop_size: null
+  augment: true
+  num_workers: 4
+  train:
+    datasets:
+    - name: MSRS
+      ir_dir: data/MSRS/train/ir
+      vis_dir: data/MSRS/train/vi
+      samples_per_epoch: 1000
+    - name: M3FD
+      ir_dir: data/M3FD/train/ir
+      vis_dir: data/M3FD/train/vi
+      samples_per_epoch: 2000
+    - name: LLVIP
+      ir_dir: data/LLVIP/train/ir
+      vis_dir: data/LLVIP/train/vi
+      samples_per_epoch: 2000
+    - name: RoadScene
+      ir_dir: data/RoadScene/train/ir
+      vis_dir: data/RoadScene/train/vi
+      samples_per_epoch: 1000
+  val:
+    datasets:
+    - name: MSRS
+      ir_dir: data/MSRS/val/ir
+      vis_dir: data/MSRS/val/vi
+    - name: M3FD
+      ir_dir: data/M3FD/val/ir
+      vis_dir: data/M3FD/val/vi
+    - name: LLVIP
+      ir_dir: data/LLVIP/val/ir
+      vis_dir: data/LLVIP/val/vi
+    - name: RoadScene
+      ir_dir: data/RoadScene/val/ir
+      vis_dir: data/RoadScene/val/vi
+  test:
+    ir_dir: data/MSRS/test/ir
+    vis_dir: data/MSRS/test/vi
+train:
+  device: null
+  epochs: 60
+  batch_size: 48
+  lr: 3.0e-06
+  head_lr: 1.0e-05
+  weight_decay: 0.0001
+  warmup_epochs: 4
+  amp: true
+  resume: null
+  init_from: null
+  init_from_strict: true
+  train_adapter_only: false
+  train_detail_adapter_only: false
+  train_refinement_only: false
+  train_head_and_refinement: true
+  save_milestone_epochs:
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+loss:
+  w_int: 1.0
+  w_grad: 10.0
+  w_ssim: 2.0
+  w_wave: 2.0
+  w_wave_ll: 1.0
+  w_wave_hf: 15.0
+  intensity_mode: max
+  low_freq_mode: max
+  high_freq_mode: abs_max
+  ssim_ir_weight: 0.5
+  w_adapter_identity: 0.2
+  w_std_soft: 0.15
+  w_saturation: 0.03
+  saturation_low: 0.005
+  saturation_high: 0.995
+  w_detail_identity: 2.0
+  w_edge_align: 0.3
+  w_over_edge: 0.5
+  w_contrast: 0.15
+  w_local_contrast: 0.2
+  local_contrast_patch: 32
+  local_contrast_stride: 16
+  local_contrast_ratio: 0.95
+  w_dark: 0.03
+  w_detail_limit: 0.0
+output:
+  color_output: true
+  root: runs/wmfusion
+  metrics_path: runs/wmfusion/metrics.csv
+  inference_dir: results
+eval:
+  ir_subdir: ir
+  vis_subdir: vi
+  csv_path: runs/wmfusion/eval/metrics.csv
