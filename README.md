@@ -1,4 +1,4 @@
-# WMFusion: Infrared and Visible Image Fusion via Wavelet Mamba
+# WMFusion: Infrared and Visible Image Fusion via Wavelet-domain Mamba
 
 Official implementation of **WMFusion**, a wavelet-domain Mamba framework for infrared-visible image fusion.
 
